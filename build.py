@@ -1424,17 +1424,48 @@ def build_about():
 NEWS_DESC = ("农家乐行业资讯与实用指南：农家乐推荐、特色体验玩法、经营动态、行业趋势与政策解读。"
              "每周更新，写给想出门的人，也写给开农家乐的人。")
 
+NEWS_PER_PAGE = 12
 
-def build_news(items=None, cat_key="", cat_name=""):
+
+def news_pages(total):
+    return max(1, (total + NEWS_PER_PAGE - 1) // NEWS_PER_PAGE)
+
+
+def news_page_url(base, n):
+    return base if n == 1 else f"{base}page/{n}/"
+
+
+def news_pager(base, page_no, total_pages):
+    if total_pages <= 1:
+        return ""
+    out = ['<nav class="pager" aria-label="资讯分页">']
+    if page_no > 1:
+        out.append(f'<a class="pager-btn" href="{news_page_url(base, page_no - 1)}" rel="prev">上一页</a>')
+    for n in range(1, total_pages + 1):
+        on = " is-on" if n == page_no else ""
+        cur = ' aria-current="page"' if n == page_no else ""
+        out.append(f'<a class="pager-btn{on}" href="{news_page_url(base, n)}"{cur}>{n}</a>')
+    if page_no < total_pages:
+        out.append(f'<a class="pager-btn" href="{news_page_url(base, page_no + 1)}" rel="next">下一页</a>')
+    out.append("</nav>")
+    return "".join(out)
+
+
+def build_news(items=None, cat_key="", cat_name="", page_no=1, total_pages=1):
     items = NEWS if items is None else items
-    title = f"{cat_name} - 农家乐资讯" if cat_key else "农家乐资讯"
+    base = f"/news/cat/{cat_key}/" if cat_key else "/news/"
+    shown = items[(page_no - 1) * NEWS_PER_PAGE: page_no * NEWS_PER_PAGE]
+    suffix = f"（第 {page_no} 页）" if page_no > 1 else ""
+    title = f"{cat_name}{suffix} - 农家乐资讯" if cat_key else f"农家乐资讯{suffix}"
     h1 = cat_name if cat_key else "农家乐资讯"
     sub = (f"共 {len(items)} 篇" if items else "内容准备中")
+    if total_pages > 1:
+        sub += f" · 第 {page_no}/{total_pages} 页"
     if cat_key:
         sub += " · 返回全部资讯请看下方导航"
 
-    if items:
-        cards = '<div class="grid-news">' + "".join(news_card(a) for a in items) + "</div>"
+    if shown:
+        cards = '<div class="grid-news">' + "".join(news_card(a) for a in shown) + "</div>"
     else:
         cards = ('<p class="empty-note">这个栏目还在筹备，先去 '
                  '<a href="/news/">看看其他资讯</a>，或者直接 <a href="/list/">按城市找农家乐</a>。</p>')
@@ -1444,13 +1475,17 @@ def build_news(items=None, cat_key="", cat_name=""):
         "SUB": esc(sub),
         "CATS": news_cat_chips(cat_key),
         "NEWS_CARDS": cards,
+        "PAGER": news_pager(base, page_no, total_pages),
     })
 
-    canonical = BASE_URL + (f"/news/cat/{cat_key}/" if cat_key else "/news/")
+    canonical = BASE_URL + news_page_url(base, page_no)
+    crumbs = [("首页", "/"), ("农家乐资讯", "/news/")]
+    if cat_key:
+        crumbs.append((cat_name, f"/news/cat/{cat_key}/"))
+    if page_no > 1:
+        crumbs.append((f"第 {page_no} 页", news_page_url(base, page_no)))
     return page(content, f"{title} - 农家乐.cn", NEWS_DESC, canonical,
-                active="/news/", json_ld=breadcrumb(
-                    [("首页", "/"), ("农家乐资讯", "/news/")] +
-                    ([(cat_name, f"/news/cat/{cat_key}/")] if cat_key else [])))
+                active="/news/", json_ld=breadcrumb(crumbs))
 
 
 def build_article(a):
@@ -1595,11 +1630,16 @@ def build_sitemap_xml():
         urls.append((f"/shop/{s['slug']}/", "0.7", "monthly"))
     # 资讯：栏目页 daily（每天有新文章），文章页 weekly（进站的新链接要靠它被抓）
     urls.append(("/news/", "0.8", "daily"))
+    for p in range(2, news_pages(len(NEWS)) + 1):
+        urls.append((f"/news/page/{p}/", "0.6", "weekly"))
     for a in NEWS:
         urls.append((f"/news/{a['slug']}/", "0.7", "weekly"))
     for key in NEWS_CATS:
-        if any(a.get("category") == key for a in NEWS):
+        sub = [a for a in NEWS if a.get("category") == key]
+        if sub:
             urls.append((f"/news/cat/{key}/", "0.5", "weekly"))
+            for p in range(2, news_pages(len(sub)) + 1):
+                urls.append((f"/news/cat/{key}/page/{p}/", "0.4", "monthly"))
 
     body = "".join(
         f"  <url>\n    <loc>{BASE_URL}{u}</loc>\n"
@@ -1664,14 +1704,21 @@ def main():
     w("about/index.html", build_about())
 
     # 资讯：栏目页无条件生成（导航挂着入口，缺了就是死链），文章页按内容出
-    w("news/index.html", build_news())
+    n_news_pages = news_pages(len(NEWS))
+    for p in range(1, n_news_pages + 1):
+        rel = "news/index.html" if p == 1 else f"news/page/{p}/index.html"
+        w(rel, build_news(page_no=p, total_pages=n_news_pages))
     for a in NEWS:
         w(f"news/{a['slug']}/index.html", build_article(a))
     n_news_cat = 0
     for key, name in NEWS_CATS.items():
         sub = [a for a in NEWS if a.get("category") == key]
         if sub:
-            w(f"news/cat/{key}/index.html", build_news(sub, key, name))
+            n_cat_pages = news_pages(len(sub))
+            for p in range(1, n_cat_pages + 1):
+                rel = (f"news/cat/{key}/index.html" if p == 1
+                       else f"news/cat/{key}/page/{p}/index.html")
+                w(rel, build_news(sub, key, name, p, n_cat_pages))
             n_news_cat += 1
 
     w("sitemap/index.html", build_sitemap_page())
