@@ -271,6 +271,42 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://xn--fjq23fx8l.cn/news/page/2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://xn--fjq23fx8l.cn/news/page/3/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://xn--fjq23fx8l.cn/news/page/4/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://xn--fjq23fx8l.cn/news/page/5/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://xn--fjq23fx8l.cn/news/page/6/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://xn--fjq23fx8l.cn/news/page/7/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://xn--fjq23fx8l.cn/news/shouning-laowu-xiaoyetai-cunqi-lianying/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -781,10 +817,22 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://xn--fjq23fx8l.cn/news/cat/recommend/page/2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://xn--fjq23fx8l.cn/news/cat/experience/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://xn--fjq23fx8l.cn/news/cat/experience/page/2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://xn--fjq23fx8l.cn/news/cat/business/</loc>
@@ -793,15 +841,33 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://xn--fjq23fx8l.cn/news/cat/business/page/2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://xn--fjq23fx8l.cn/news/cat/trend/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://xn--fjq23fx8l.cn/news/cat/trend/page/2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://xn--fjq23fx8l.cn/news/cat/policy/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://xn--fjq23fx8l.cn/news/cat/policy/page/2/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
 </urlset>

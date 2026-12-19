@@ -1021,6 +1021,24 @@ input.is-bad, select.is-bad, textarea.is-bad { border-color: var(--error) !impor
 }
 .empty-note a { color: var(--brand); font-weight: 600; }
 
+/* ---- 资讯分页 ---- */
+.pager {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: var(--sp-2); margin-top: var(--sp-8);
+}
+.pager-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 40px; height: 40px; padding: 0 12px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-sm, 8px);
+  color: var(--text-2); font-size: 14px; font-weight: 600;
+  background: var(--bg-card, #fff); transition: all .18s ease;
+}
+.pager-btn:hover { border-color: var(--brand); color: var(--brand); }
+.pager-btn.is-on {
+  background: var(--brand); border-color: var(--brand); color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
 /* ---- 文章详情：阅读区收窄到 768，行动区保持整宽 ---- */
 /* 面包屑跟着正文一起收窄居中，否则它会孤零零贴在整宽的最左边 */
 .art-shell { max-width: 768px; margin: 0 auto; }
