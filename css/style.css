@@ -1024,13 +1024,13 @@ input.is-bad, select.is-bad, textarea.is-bad { border-color: var(--error) !impor
 /* ---- 资讯分页 ---- */
 .pager {
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
-  gap: var(--sp-2); margin-top: var(--sp-8);
+  gap: var(--sp-3); margin-top: var(--sp-8);
 }
 .pager-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  min-width: 40px; height: 40px; padding: 0 12px;
+  min-width: 52px; height: 52px; padding: 0 18px;
   border: 1px solid var(--border-strong); border-radius: var(--r-sm, 8px);
-  color: var(--text-2); font-size: 14px; font-weight: 600;
+  color: var(--text-2); font-size: 16px; font-weight: 600;
   background: var(--bg-card, #fff); transition: all .18s ease;
 }
 .pager-btn:hover { border-color: var(--brand); color: var(--brand); }
